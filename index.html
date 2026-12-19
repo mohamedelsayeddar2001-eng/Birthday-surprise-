@@ -7,13 +7,9 @@
 <title>For My Lil Bunny 🐰💗</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -52,13 +48,9 @@ h1 {
   color: #7c1237;
 }
 
-h2 {
-  font-size: clamp(25px, 6vw, 40px);
-}
+h2 { font-size: clamp(25px, 6vw, 40px); }
 
-p {
-  line-height: 1.8;
-}
+p { line-height: 1.8; }
 
 button {
   border: none;
@@ -104,9 +96,7 @@ button:hover {
 }
 
 @keyframes fall {
-  to {
-    transform: translateY(110vh) rotate(360deg);
-  }
+  to { transform: translateY(110vh) rotate(360deg); }
 }
 
 .heart {
@@ -214,13 +204,9 @@ button:hover {
   transition: 0.3s;
 }
 
-.memory-card:nth-child(even) {
-  transform: rotate(1deg);
-}
+.memory-card:nth-child(even) { transform: rotate(1deg); }
 
-.memory-card:hover {
-  transform: rotate(0) scale(1.02);
-}
+.memory-card:hover { transform: rotate(0) scale(1.02); }
 
 .memory-card img {
   width: 100%;
@@ -275,13 +261,9 @@ button:hover {
   z-index: 2;
 }
 
-.voice-card h1 {
-  font-size: clamp(35px, 8vw, 58px);
-}
+.voice-card h1 { font-size: clamp(35px, 8vw, 58px); }
 
-.voice-card p {
-  font-size: 20px;
-}
+.voice-card p { font-size: 20px; }
 
 .voice-player {
   background: #5d102d;
@@ -345,27 +327,21 @@ button:hover {
 }
 
 @media(max-width: 600px) {
-  .page {
-    padding: 55px 15px;
-  }
+  .page { padding: 55px 15px; }
 
   .letter {
     font-size: 16px;
     padding: 20px 16px;
   }
 
-  .memory-card img {
-    height: 260px;
-  }
+  .memory-card img { height: 260px; }
 
   .memories-grid {
     grid-template-columns: 1fr;
     max-width: 370px;
   }
 
-  .voice-card {
-    padding: 25px 15px;
-  }
+  .voice-card { padding: 25px 15px; }
 }
 </style>
 </head>
@@ -385,10 +361,8 @@ button:hover {
 
 <!-- PAGE 1 -->
 <section class="page active" id="page1">
-
   <div class="heart" style="top:15%;left:12%;font-size:35px">♡</div>
   <div class="heart" style="top:70%;right:12%;font-size:45px">♡</div>
-
   <div style="font-size:65px">❄️ ♡ ❄️</div>
 
   <div class="intro-text">
@@ -400,9 +374,7 @@ button:hover {
 
 <!-- PAGE 2 -->
 <section class="page" id="page2">
-
   <div class="birthday-decor">☃️ 🌷 🧸 🎁</div>
-
   <h1>Happy Birthday</h1>
   <h1>My Lil Bunny 🐰💗</h1>
 
@@ -411,15 +383,12 @@ button:hover {
   </div>
 
   <div class="birthday-decor">🌸 💗 🌸</div>
-
   <button onclick="goTo(3)">Open Your Letter ♡</button>
 </section>
 
 <!-- PAGE 3 -->
 <section class="page" id="page3">
-
   <div class="letter">
-
     <div class="letter-title">
       HAPPY BIRTHDAY MY LIL BUNNY!! 🐰💗
     </div>
@@ -434,11 +403,9 @@ button:hover {
     لسه هحط الإضافة بس هتتبعت علي الواتس بتاعي وبس كده بحبك اوي وكل سنه وانتي طيبه
     يا أجمل من رأتها عيني وعايز اقولك بحبك اوي بجد يعني م عايز ابطل اقولها فا اهتمي بنفسك
     وبحبك تاني 🫶🏻😍🌷
-
   </div>
 
   <h2>open it ya mozzaaa😍🫶🏻</h2>
-
   <button onclick="goTo(4)">Our Memories ♡</button>
 
   <div class="reply-box">
@@ -446,12 +413,10 @@ button:hover {
     <input id="replyText" type="text" placeholder="Write your reply here...">
     <button onclick="sendReply()">Send on WhatsApp ♡</button>
   </div>
-
 </section>
 
 <!-- PAGE 4 -->
 <section class="page" id="page4">
-
   <h1>Our Memories 📸💗</h1>
   <p>Every picture has a little story... ♡</p>
 
@@ -519,13 +484,9 @@ button:hover {
 
 <!-- PAGE 5 -->
 <section class="page" id="page5">
-
   <div class="voice-card">
-
     <div class="voice-bunny">🐰🎀</div>
-
     <h1>A Little Message For You ♡</h1>
-
     <p>Press play and listen to my voice... ♡</p>
 
     <div class="voice-player">
@@ -541,30 +502,39 @@ button:hover {
     </p>
 
     <div style="font-size:45px">🧸 💗 🎁</div>
-
   </div>
 
   <button class="soft-button" onclick="goTo(6)">
     Continue ♡
   </button>
-
 </section>
 
 <!-- PAGE 6 -->
 <section class="page" id="page6">
-
   <div class="final-message">
     thank you darling for listening to my voice and reading my message and for your love, I love you never forget that
   </div>
-
   <div class="final-heart">♡</div>
-
 </section>
 
 <script>
 
+// Music elements
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
 // Page navigation
 function goTo(number) {
+
+  // Start music on the first Continue click
+  if (number === 2 && music.paused) {
+    music.play().then(() => {
+      musicButton.innerHTML = "♫ Pause Music";
+    }).catch(() => {
+      musicButton.innerHTML = "♫ Play Music";
+    });
+  }
+
   document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
   });
@@ -577,9 +547,9 @@ function goTo(number) {
   });
 
   if (number === 6) {
-    document.getElementById("musicButton").style.display = "none";
+    musicButton.style.display = "none";
   } else {
-    document.getElementById("musicButton").style.display = "block";
+    musicButton.style.display = "block";
   }
 }
 
@@ -604,10 +574,7 @@ function createSnow() {
 
 createSnow();
 
-// Music
-const music = document.getElementById("bgMusic");
-const musicButton = document.getElementById("musicButton");
-
+// Music button
 function toggleMusic() {
   if (music.paused) {
     music.play().then(() => {
@@ -620,17 +587,6 @@ function toggleMusic() {
     musicButton.innerHTML = "♫ Play Music";
   }
 }
-
-// Try starting music after first interaction
-document.addEventListener("click", function startMusic() {
-  if (music.paused) {
-    music.play().then(() => {
-      musicButton.innerHTML = "♫ Pause Music";
-    }).catch(() => {});
-  }
-
-  document.removeEventListener("click", startMusic);
-});
 
 // WhatsApp reply
 function sendReply() {
@@ -661,6 +617,7 @@ function closeImage() {
 
 </body>
 </html>
+
 
 
 
