@@ -7,33 +7,30 @@
 <title>For My Lil Bunny 🐰💗</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-:root {
-  --wine: #781d35;
-  --pink: #f5dce4;
-  --light: #fffafa;
-  --text: #542536;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   font-family: Georgia, serif;
-  color: var(--text);
-  background: #fffafa;
+  background: #fff8fb;
+  color: #690d2b;
   overflow-x: hidden;
 }
 
 .page {
   display: none;
   min-height: 100vh;
-  padding: 75px 20px 110px;
-  text-align: center;
+  width: 100%;
   position: relative;
+  padding: 65px 20px;
+  text-align: center;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 15% 20%, #fff 0 10%, transparent 35%),
-    linear-gradient(145deg, #fffafa, #fdf0f3, #fff);
 }
 
 .page.active {
@@ -41,7 +38,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  animation: appear .7s ease;
+  animation: appear 0.8s ease;
 }
 
 @keyframes appear {
@@ -50,14 +47,13 @@ body {
 }
 
 h1 {
-  color: var(--wine);
-  font-size: clamp(2.1rem, 8vw, 4rem);
+  font-size: clamp(34px, 8vw, 65px);
   margin: 15px 0;
+  color: #7c1237;
 }
 
 h2 {
-  color: var(--wine);
-  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  font-size: clamp(25px, 6vw, 40px);
 }
 
 p {
@@ -66,508 +62,604 @@ p {
 
 button {
   border: none;
-  background: var(--wine);
+  background: #82143d;
   color: white;
-  padding: 14px 27px;
-  border-radius: 30px;
-  font-size: 1rem;
+  padding: 14px 30px;
+  border-radius: 35px;
+  font-size: 17px;
   cursor: pointer;
-  margin: 15px 5px;
-  box-shadow: 0 5px 15px #781d3530;
-  transition: .25s;
+  font-family: inherit;
+  margin: 12px;
+  box-shadow: 0 5px 18px #9b315344;
+  transition: 0.3s;
 }
 
 button:hover {
-  transform: translateY(-3px);
-  background: #9b3651;
+  transform: scale(1.05);
+  background: #a51b4b;
 }
 
-button.secondary {
-  background: #e9c6d1;
-  color: var(--wine);
+.soft-button {
+  background: #f6d3df;
+  color: #791332;
+  border: 1px solid #a51b4b;
 }
 
-.decor {
-  font-size: clamp(2rem, 8vw, 4rem);
-  margin: 12px;
-  animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-  50% { transform: translateY(-12px) rotate(4deg); }
-}
-
-.small-text {
-  max-width: 650px;
-  font-size: 1.15rem;
-  padding: 0 10px;
-}
-
-/* Falling snow and hearts */
-.falling {
+/* Snow */
+.snow {
   position: fixed;
-  top: -30px;
-  z-index: 5;
+  inset: 0;
   pointer-events: none;
-  animation: fall linear forwards;
-  opacity: .8;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  text-shadow: 0 0 5px #b87b91;
+  animation: fall linear infinite;
+  opacity: 0.8;
 }
 
 @keyframes fall {
   to {
     transform: translateY(110vh) rotate(360deg);
-    opacity: .1;
   }
 }
 
-/* Birthday */
-.birthday-art {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  font-size: 2.6rem;
-  margin: 20px 0;
+.heart {
+  position: absolute;
+  color: #c72d60;
+  animation: float 4s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.birthday-card {
-  width: min(92%, 650px);
-  padding: 30px 20px;
-  background: #ffffffc9;
-  border: 1px solid #efd1da;
-  border-radius: 28px;
-  box-shadow: 0 12px 35px #781d3512;
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
 }
 
-/* Letter */
+/* Page 1 */
+#page1 {
+  background: linear-gradient(145deg, #fff, #fff0f5);
+}
+
+.intro-text {
+  max-width: 850px;
+  font-size: clamp(25px, 6vw, 48px);
+  line-height: 1.5;
+  color: #781334;
+  padding: 20px;
+}
+
+/* Page 2 */
+#page2 {
+  background: linear-gradient(#fffafd, #fce5ed);
+}
+
+.birthday-decor {
+  font-size: clamp(45px, 12vw, 90px);
+  margin: 15px;
+}
+
+.birthday-sub {
+  font-size: 25px;
+  color: #a32b53;
+}
+
+/* Page 3 */
+#page3 {
+  background: linear-gradient(135deg, #fff8fb, #fbe4ed);
+}
+
 .letter {
-  width: min(94%, 720px);
+  width: min(750px, 95%);
   background: #fff;
-  padding: 30px 24px;
-  border: 1px solid #efd1da;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px #781d3518;
+  border: 2px solid #efb8cb;
+  border-radius: 25px;
+  padding: 28px 23px;
+  box-shadow: 0 10px 35px #8c24401c;
   text-align: left;
   white-space: pre-line;
+  font-size: 18px;
   line-height: 2;
-  font-size: 1.05rem;
+  color: #64132e;
 }
 
-.open-text {
-  color: var(--wine);
-  font-size: 1.5rem;
-  font-weight: bold;
+.letter-title {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.reply-box {
   margin-top: 25px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 20px;
+  width: min(550px, 95%);
 }
 
-/* Memories */
+.reply-box input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d99caf;
+  border-radius: 12px;
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+/* Page 4 */
+#page4 {
+  background: linear-gradient(#fff9fc, #f9e4ec);
+  justify-content: flex-start !important;
+}
+
 .memories-grid {
-  width: min(100%, 950px);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 25px;
-  margin-top: 25px;
+  width: min(1000px, 100%);
+  margin: 25px auto;
 }
 
 .memory-card {
   background: white;
-  padding: 12px 12px 18px;
-  border-radius: 8px;
-  box-shadow: 0 7px 22px #781d3520;
-  transform: rotate(var(--tilt));
-  transition: .25s;
+  padding: 12px 12px 20px;
+  border-radius: 5px;
+  box-shadow: 0 5px 18px #721c3925;
+  transform: rotate(-1deg);
+  transition: 0.3s;
+}
+
+.memory-card:nth-child(even) {
+  transform: rotate(1deg);
 }
 
 .memory-card:hover {
-  transform: rotate(0deg) translateY(-5px);
+  transform: rotate(0) scale(1.02);
 }
 
 .memory-card img {
   width: 100%;
   height: 240px;
   object-fit: cover;
-  border-radius: 3px;
   cursor: pointer;
+  border-radius: 3px;
 }
 
-.memory-card h3 {
-  color: var(--wine);
-  margin: 12px 0 8px;
-}
-
-.memory-card textarea {
-  width: 100%;
-  min-height: 85px;
-  resize: vertical;
-  border: 1px solid #e9c6d1;
-  border-radius: 10px;
-  padding: 10px;
-  font-family: inherit;
-  font-size: .95rem;
-  color: var(--text);
-  background: #fffafa;
-  outline-color: var(--wine);
+.memory-message {
+  color: #6e1734;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 14px 4px 0;
 }
 
 /* Image viewer */
-.viewer {
+#imageViewer {
   display: none;
   position: fixed;
   inset: 0;
-  background: #24121deF;
-  z-index: 20;
+  background: #000e;
+  z-index: 100;
   align-items: center;
   justify-content: center;
   padding: 20px;
 }
 
-.viewer.show { display: flex; }
-
-.viewer img {
+#imageViewer img {
   max-width: 95%;
   max-height: 85vh;
   object-fit: contain;
-  border-radius: 10px;
+  border: 4px solid white;
+  border-radius: 8px;
 }
 
-.viewer button {
-  position: absolute;
-  top: 15px;
-  right: 15px;
+/* Page 5 */
+#page5 {
+  background: linear-gradient(160deg, #330d20, #7b2347, #f6c8d8);
+  color: #fff;
 }
 
-/* Reply */
-.reply-box {
-  width: min(94%, 500px);
-  margin-top: 30px;
-  padding: 20px;
-  border-radius: 20px;
-  background: #fff;
-  border: 1px solid #efd1da;
+.voice-card {
+  background: #ffe0eb;
+  color: #741333;
+  border: 3px solid #f4b4ca;
+  border-radius: 35px;
+  padding: 35px 22px;
+  width: min(850px, 95%);
+  box-shadow: 0 10px 40px #26081766;
+  position: relative;
+  z-index: 2;
 }
 
-.reply-box input,
-.reply-box textarea {
+.voice-card h1 {
+  font-size: clamp(35px, 8vw, 58px);
+}
+
+.voice-card p {
+  font-size: 20px;
+}
+
+.voice-player {
+  background: #5d102d;
+  padding: 18px;
+  border-radius: 30px;
+  margin: 25px auto;
   width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid #e9c6d1;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 1rem;
 }
 
-.music-player {
+.voice-player audio {
+  width: 100%;
+  height: 50px;
+}
+
+.voice-bunny {
+  font-size: 75px;
+  margin-bottom: 5px;
+}
+
+/* Page 6 */
+#page6 {
+  background: #fff;
+  color: #850d35;
+  padding: 35px 22px;
+}
+
+.final-message {
+  width: min(1100px, 100%);
+  font-size: clamp(28px, 6vw, 58px);
+  line-height: 1.65;
+  color: #850d35;
+  font-style: italic;
+  font-weight: 500;
+  position: relative;
+  z-index: 2;
+}
+
+.final-heart {
+  font-size: 55px;
+  margin-top: 25px;
+  color: #850d35;
+}
+
+#page6 .snowflake {
+  color: #c8c8c8;
+  text-shadow: 0 0 5px #ddd;
+}
+
+/* Background music */
+.music-control {
   position: fixed;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-  width: min(92%, 360px);
-  background: #fff;
-  border: 1px solid #efd1da;
-  border-radius: 25px;
-  padding: 8px 12px;
-  box-shadow: 0 5px 20px #781d3520;
+  bottom: 15px;
+  right: 15px;
+  z-index: 50;
+  background: #81153d;
+  color: white;
+  border-radius: 50px;
+  padding: 10px 16px;
+  font-size: 14px;
+  box-shadow: 0 3px 12px #0002;
 }
 
-.music-player audio {
-  width: 100%;
-  height: 35px;
-}
+@media(max-width: 600px) {
+  .page {
+    padding: 55px 15px;
+  }
 
-@media (max-width: 500px) {
-  .page { padding-top: 45px; }
-  .letter { padding: 22px 17px; }
-  .memory-card img { height: 260px; }
+  .letter {
+    font-size: 16px;
+    padding: 20px 16px;
+  }
+
+  .memory-card img {
+    height: 260px;
+  }
+
+  .memories-grid {
+    grid-template-columns: 1fr;
+    max-width: 370px;
+  }
+
+  .voice-card {
+    padding: 25px 15px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- PAGE 1: INTRO -->
-<section class="page active" id="intro">
-  <div class="decor">❄️ 🤍 🌸</div>
+<div class="snow" id="snow"></div>
 
-  <h1 style="font-size:clamp(1.8rem,7vw,3rem);">
-    A little something for you...
-  </h1>
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="Shawn Mendes_ Camila Cabello - Señorita(M4A_128K).m4a" type="audio/mp4">
+</audio>
 
-  <p class="small-text">
+<button class="music-control" onclick="toggleMusic()" id="musicButton">
+  ♫ Play Music
+</button>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+
+  <div class="heart" style="top:15%;left:12%;font-size:35px">♡</div>
+  <div class="heart" style="top:70%;right:12%;font-size:45px">♡</div>
+
+  <div style="font-size:65px">❄️ ♡ ❄️</div>
+
+  <div class="intro-text">
     I just want u to know that I will always love u until my last breathe sweetheart 🫶🏻🌸
-  </p>
-
-  <div class="decor">🤍 🐻 🤍</div>
-
-  <button onclick="goTo('birthday')">Continue ♡</button>
-</section>
-
-
-<!-- PAGE 2: BIRTHDAY -->
-<section class="page" id="birthday">
-
-  <div class="birthday-art">
-    <span>☃️</span>
-    <span>🌷</span>
-    <span>🎁</span>
-    <span>🧸</span>
   </div>
 
-  <div class="birthday-card">
-    <div class="decor">🎀 🐰 🎀</div>
+  <button onclick="goTo(2)">Continue ♡</button>
+</section>
 
-    <h1>Happy Birthday!</h1>
-    <h2>My Lil Bunny 🐰💗</h2>
+<!-- PAGE 2 -->
+<section class="page" id="page2">
 
-    <p class="small-text">
-      Today is all about you, sweetheart.
-      I hope your day is filled with happiness,
-      love and beautiful memories. 🌸
-    </p>
+  <div class="birthday-decor">☃️ 🌷 🧸 🎁</div>
 
-    <div class="birthday-art">
-      <span>💐</span>
-      <span>🎂</span>
-      <span>💗</span>
+  <h1>Happy Birthday</h1>
+  <h1>My Lil Bunny 🐰💗</h1>
+
+  <div class="birthday-sub">
+    Today is all about you, sweetheart ♡
+  </div>
+
+  <div class="birthday-decor">🌸 💗 🌸</div>
+
+  <button onclick="goTo(3)">Open Your Letter ♡</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+
+  <div class="letter">
+
+    <div class="letter-title">
+      HAPPY BIRTHDAY MY LIL BUNNY!! 🐰💗
     </div>
 
-    <button onclick="goTo('letter')">
-      Read Your Letter 💌
-    </button>
+    كتكوته بصي م عارف بجد اقولك ايه بس انا بتمني لك بجد عيد ميلاد سعيد من كل قلبي
+    يارب دايما تكوني كويسه وبخير وعايزك دايما تكوني سترونج ومن زي ما اتفقنا 😼🫶🏻
+    وتهتمي بدراستك انتي وحشتيني اوي بجد وكل يوم بفكر فيكي وبدعي انك تكوني كويسه
+    وبخير واهتمي بنفسك وحافظي علي نفسك وكل سنه وانتي طيبه ياكتكوته ربنا يحيمكي من كل
+    أذي يارب ودايما تكوني كويسه افتكري اني بحبك اوي وهفضل احبك ويارب بجد الموقع
+    يعجبك يعني هي م افضل حاجه 😭 بس عملت افضل ما عندي بجد وان شاء لله المره الجايه افضل
+    يارب تعجبك ياجنى الويب سايت من كل قلبي وبحبك اوي...تقدري تعملي رد في الآخر يعني
+    لسه هحط الإضافة بس هتتبعت علي الواتس بتاعي وبس كده بحبك اوي وكل سنه وانتي طيبه
+    يا أجمل من رأتها عيني وعايز اقولك بحبك اوي بجد يعني م عايز ابطل اقولها فا اهتمي بنفسك
+    وبحبك تاني 🫶🏻😍🌷
+
   </div>
-</section>
 
+  <h2>open it ya mozzaaa😍🫶🏻</h2>
 
-<!-- PAGE 3: LETTER -->
-<section class="page" id="letter">
-
-  <div class="decor">💌 🌷 🤍</div>
-
-  <h1>A Letter For You</h1>
-
-  <div class="letter" id="birthdayMessage"></div>
-
-  <p class="open-text">open it ya mozzaaa😍🫶🏻</p>
-
-  <button onclick="goTo('memories')">
-    Our Memories 📸
-  </button>
+  <button onclick="goTo(4)">Our Memories ♡</button>
 
   <div class="reply-box">
-    <h2>Leave me a reply 💗</h2>
-
-    <input id="replyName" type="text" placeholder="Your name...">
-
-    <textarea id="replyMessage" rows="3"
-      placeholder="Write your reply here..."></textarea>
-
+    <h2>Leave me a little reply 💗</h2>
+    <input id="replyText" type="text" placeholder="Write your reply here...">
     <button onclick="sendReply()">Send on WhatsApp ♡</button>
   </div>
+
 </section>
 
+<!-- PAGE 4 -->
+<section class="page" id="page4">
 
-<!-- PAGE 4: MEMORIES -->
-<section class="page" id="memories">
-
-  <div class="decor">📸 🌸 🤍</div>
-
-  <h1>Our Memories</h1>
-
-  <p class="small-text">
-    Every picture has a little story...
-    and a special place in my heart. 🫶🏻
-  </p>
+  <h1>Our Memories 📸💗</h1>
+  <p>Every picture has a little story... ♡</p>
 
   <div class="memories-grid">
 
-    <div class="memory-card" style="--tilt:-2deg">
-      <img src="memory1.jpg" alt="Memory 1" onclick="openImage(this.src)">
-      <h3>Memory 01 💗</h3>
-<p class="memory-message">
-هنا كان عندنا الكتكوته جني بالإسكن بتاعها الخطير تصدقي كان شكله حلو 
-  وحشتني ايام روب بجد ، كنا بنلعب كثييييير وبروك ونختم العاب
-  ياهههه بجد 😭😭 
-</p>
-
-    <div class="memory-card" style="--tilt:2deg">
-      <img src="memory2.jpg" alt="Memory 2" onclick="openImage(this.src)">
-      <h3>Memory 02 🌷</h3>
-      <textarea placeholder="here was our first kiss 😭😭 حاسك بتشتمي
-        دلوقتي نونو يكتكوته عيب 😭😭 "></textarea>
+    <div class="memory-card">
+      <img src="memory1.jpg" onclick="openImage(this.src)">
+      <p class="memory-message">هنا في اول صورة كان عندنا كتكوته بالإسكن بتاعتها الجميل ماشاء الله ما شاء الله تتحسدي يبنتي تتحسدي ولا ملكة جمال مصر يخواتشي 😍🌷</p>
     </div>
 
-    <div class="memory-card" style="--tilt:-1deg">
-      <img src="memory3.jpg" alt="Memory 3" onclick="openImage(this.src)">
-      <h3>Memory 03 🧸</h3>
-      <textarea placeholder="Write your message here..."></textarea>
+    <div class="memory-card">
+      <img src="memory2.jpg" onclick="openImage(this.src)">
+      <p class="memory-message">here was our first kiss علي فكره سامعك يلي بتشتمي 😭😭 ولله كانت كيوت اوي علي فكره بقي</p>
     </div>
 
-    <div class="memory-card" style="--tilt:2deg">
-      <img src="memory4.jpg" alt="Memory 4" onclick="openImage(this.src)">
-      <h3>Memory 04 🎀</h3>
-      <textarea placeholder="Write your message here..."></textarea>
+    <div class="memory-card">
+      <img src="memory3.jpg" onclick="openImage(this.src)">
+      <p class="memory-message">هنا كانت اول مره نلعب ببجي علي فكره كانت ظريفه بجد بس ملعبناش كثير اقوم اعيط طيب ولا اعمل ايه فيكي بقي 😭😭😭</p>
     </div>
 
-    <div class="memory-card" style="--tilt:-2deg">
-      <img src="memory5.jpg" alt="Memory 5" onclick="openImage(this.src)">
-      <h3>Memory 05 💐</h3>
-      <textarea placeholder="Write your message here..."></textarea>
+    <div class="memory-card">
+      <img src="memory4.jpg" onclick="openImage(this.src)">
+      <p class="memory-message">هنا كنا في ديت طبعا واضح 😼 ( جنى كانت راحت تكلم مامتها اصلا بس انا بتدلع وعامل نفسي في ديت وكده ) بس شوفي ما شاء لله لايقين علي بعض يخواتشي ايه ده 😍</p>
     </div>
 
-    <div class="memory-card" style="--tilt:1deg">
-      <img src="memory6.jpg" alt="Memory 6" onclick="openImage(this.src)">
-      <h3>Memory 06 🐰</h3>
-      <textarea placeholder="Write your message here..."></textarea>
+    <div class="memory-card">
+      <img src="memory5.jpg" onclick="openImage(this.src)">
+      <p class="memory-message">هنا كانت كتكوته خايفه تنزل تدور في الزباله علي المفتاح الي ضيعته 😭😭😭😭 وبتقول انها مش سترونج ومن وانها عيله وعيوطه كمان 😭</p>
     </div>
 
-    <div class="memory-card" style="--tilt:-1deg">
-      <img src="memory7.jpg" alt="Memory 7" onclick="openImage(this.src)">
-      <h3>Memory 07 🤍</h3>
-      <textarea placeholder="Write your message here..."></textarea>
+    <div class="memory-card">
+      <img src="memory6.jpg" onclick="openImage(this.src)">
+      <p class="memory-message">هنا بجد كانت احلي رسالة ممكن تجيلي في حياتي انا عمري ما هنسي اليوم الي بعتي فيه الرساله دي انا فرحت قد ايه بجد مجرد انك افتكرتيني وانك كنتي اصلا لسه فاكراني وبتحبيني كانت فكره انا متوقعتش انها ممكن كانت تحصل بس فرحت اوي بيها بجد شكرا لك ياكتكوته بجد علي الرساله دي 🫶🏻🌷</p>
     </div>
 
-    <div class="memory-card" style="--tilt:2deg">
-      <img src="memory8.jpg" alt="Memory 8" onclick="openImage(this.src)">
-      <h3>Memory 08 🌸</h3>
-      <textarea placeholder="Write your message here..."></textarea>
+    <div class="memory-card">
+      <img src="memory7.jpg" onclick="openImage(this.src)">
+      <p class="memory-message">انتي م متخيله بجد انا ق ايه بفرح اول ما اشوفك في اكونتي لإني بعرف انك بتفكري فيا بجد فا بفرح اوي عموما بقالك فتره مبقتيش تخشي فا قولت اكيد مشغوله وطبعا اكونتك برايفت فا م بعرف ادخل ماشي ماشي حسابك معايا 😡😡</p>
     </div>
 
-    <div class="memory-card" style="--tilt:-2deg">
-      <img src="memory9.jpg" alt="Memory 9" onclick="openImage(this.src)">
-      <h3>Memory 09 💞</h3>
-      <textarea placeholder="Write your message here..."></textarea>
+    <div class="memory-card">
+      <img src="memory8.jpg" onclick="openImage(this.src)">
+      <p class="memory-message">لا دي عشوائية بقي حطيتها بجد كنت حمار ومقرأتش السؤال كويس وعمال احل بقي ومنشكح وفي الاخر مطلعش الي هو عايزه حسبي لله ونعم الوكيل 😞</p>
     </div>
 
-    <div class="memory-card" style="--tilt:1deg">
-      <img src="memory10.jpg" alt="Memory 10" onclick="openImage(this.src)">
-      <h3>Memory 10 🎁</h3>
-      <textarea placeholder="Write your message here..."></textarea>
+    <div class="memory-card">
+      <img src="memory9.jpg" onclick="openImage(this.src)">
+      <p class="memory-message">ولله يبنتي تقريبا كنت ساعتها بفكر فيكي وعايز ادخل اكلمك اوي قولت اصور شكلي عشان ابقي اوريكي شكلي وانا عبيط ماسك نفسي من اني ادخل اكلمك</p>
+    </div>
+
+    <div class="memory-card">
+      <img src="memory10.jpg" onclick="openImage(this.src)">
+      <p class="memory-message">هنا كنا في كول وكنتي بتوريني الستوريز بتاعتك القديمه ياههه كنتي كيوتتتتتت😭😭😭 وفي شوية استوريات كنتي قمررررر مع انك قولتي عليها كرنج بس كنتي قمر فيهم بجد</p>
     </div>
 
   </div>
 
-  <button class="secondary" onclick="goTo('letter')">
-    Back to the letter 💌
-  </button>
-
-  <p style="margin-top:25px;color:#781d35;">
-    Made with love, just for you. 🐰💗
-  </p>
+  <button onclick="goTo(5)">One Last Thing ♡</button>
 </section>
 
-
 <!-- IMAGE VIEWER -->
-<div class="viewer" id="viewer" onclick="closeImage()">
-  <button onclick="closeImage()">Close ✕</button>
-  <img id="viewerImage" src="" alt="Enlarged memory">
+<div id="imageViewer" onclick="closeImage()">
+  <img id="viewerImage" src="">
 </div>
 
+<!-- PAGE 5 -->
+<section class="page" id="page5">
 
-<!-- MUSIC: stays in place while pages change -->
-<div class="music-player">
-  <audio id="music" controls loop>
-    <source src="Shawn Mendes_ Camila Cabello - Señorita(M4A_128K).m4a" type="audio/mp4">
-    Your browser does not support audio.
-  </audio>
-</div>
+  <div class="voice-card">
 
+    <div class="voice-bunny">🐰🎀</div>
+
+    <h1>A Little Message For You ♡</h1>
+
+    <p>Press play and listen to my voice... ♡</p>
+
+    <div class="voice-player">
+      <audio controls preload="metadata">
+        <source src="My lil bunny voice.m4a" type="audio/mp4">
+        Your browser does not support audio.
+      </audio>
+    </div>
+
+    <p>
+      I just wanted you to hear me... ♡<br>
+      Because you're always in my heart. ♡
+    </p>
+
+    <div style="font-size:45px">🧸 💗 🎁</div>
+
+  </div>
+
+  <button class="soft-button" onclick="goTo(6)">
+    Continue ♡
+  </button>
+
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="page6">
+
+  <div class="final-message">
+    thank you darling for listening to my voice and reading my message and for your love, I love you never forget that
+  </div>
+
+  <div class="final-heart">♡</div>
+
+</section>
 
 <script>
-const birthdayText = `HAPPY BIRTHDAY MY LIL BUNNY!! 🐰💗
 
-كتكوته بصي م عارف بجد اقولك ايه بس انا بتمني لك بجد عيد ميلاد سعيد من كل قلبي 
-يارب دايما تكوني كويسه وبخير وعايزك دايما تكوني سترونج ومن زي ما اتفقنا 😼🫶🏻
-وتهتمي بدراستك انتي وحشتيني اوي بجد وكل يوم بفكر فيكي وبدعي انك تكوني كويسه
-وبخير واهتمي بنفسك وحافظي علي نفسك وكل سنه وانتي طيبه ياكتكوته ربنا يحيمكي من كل 
-أذي يارب ودايما تكوني كويسه افتكري اني بحبك اوي وهفضل احبك ويارب بجد الموقع 
-يعجبك يعني هي م افضل حاجه 😭 بس عملت افضل ما عندي بجد وان شاء لله المره الجايه افضل 
-  يارب تعجبك ياجنى الويب سايت من كل قلبي وبحبك اوي...تقدري تعملي رد في الآخر يعني 
-  لسه هحط الإضافة بس هتتبعت علي الواتس بتاعي وبس كده بحبك اوي وكل سنه وانتي طيبه
-  يا أجمل من رأتها عيني وعايز اقولك بحبك اوي بجد يعني م عايز ابطل اقولها فا اهتمي بنفسك 
-  وبحبك تاني 🫶🏻😍🌷`;
-
-document.getElementById("birthdayMessage").textContent = birthdayText;
-
-
-// Switch between the four pages
-function goTo(pageId) {
+// Page navigation
+function goTo(number) {
   document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
   });
 
-  document.getElementById(pageId).classList.add("active");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.getElementById("page" + number).classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  if (number === 6) {
+    document.getElementById("musicButton").style.display = "none";
+  } else {
+    document.getElementById("musicButton").style.display = "block";
+  }
 }
 
+// Snow generator
+function createSnow() {
+  const snow = document.getElementById("snow");
+
+  for (let i = 0; i < 65; i++) {
+    const flake = document.createElement("div");
+
+    flake.className = "snowflake";
+    flake.innerHTML = Math.random() > 0.5 ? "❄" : "•";
+
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.fontSize = (Math.random() * 13 + 7) + "px";
+    flake.style.animationDuration = (Math.random() * 8 + 5) + "s";
+    flake.style.animationDelay = (Math.random() * 10) + "s";
+
+    snow.appendChild(flake);
+  }
+}
+
+createSnow();
+
+// Music
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      musicButton.innerHTML = "♫ Pause Music";
+    }).catch(() => {
+      musicButton.innerHTML = "Tap to Play ♫";
+    });
+  } else {
+    music.pause();
+    musicButton.innerHTML = "♫ Play Music";
+  }
+}
+
+// Try starting music after first interaction
+document.addEventListener("click", function startMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      musicButton.innerHTML = "♫ Pause Music";
+    }).catch(() => {});
+  }
+
+  document.removeEventListener("click", startMusic);
+});
 
 // WhatsApp reply
 function sendReply() {
-  const name = document.getElementById("replyName").value.trim();
-  const message = document.getElementById("replyMessage").value.trim();
+  const message = document.getElementById("replyText").value.trim();
 
-  if (!name || !message) {
-    alert("Write your name and reply first 💗");
+  if (!message) {
+    alert("Write something first ♡");
     return;
   }
 
-  const whatsappNumber = "201011269196";
-
-  const text = `Hey! It's ${name} 🐰💗\n\n${message}`;
-
-  const url = "https://wa.me/" + whatsappNumber +
-    "?text=" + encodeURIComponent(text);
+  const phone = "201011269196";
+  const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
 
   window.open(url, "_blank");
 }
 
-
-// Open a memory image
+// Image viewer
 function openImage(src) {
   document.getElementById("viewerImage").src = src;
-  document.getElementById("viewer").classList.add("show");
+  document.getElementById("imageViewer").style.display = "flex";
 }
 
 function closeImage() {
-  document.getElementById("viewer").classList.remove("show");
+  document.getElementById("imageViewer").style.display = "none";
 }
 
-
-// Save each memory message on this device
-document.querySelectorAll(".memory-card textarea").forEach((field, index) => {
-  const key = "jana-memory-message-" + (index + 1);
-
-  field.value = localStorage.getItem(key) || "";
-
-  field.addEventListener("input", () => {
-    localStorage.setItem(key, field.value);
-  });
-});
-
-
-// Falling snow and hearts
-const fallingItems = ["❄", "♡", "❄", "🤍", "❄", "♥"];
-
-function createFallingItem() {
-  const item = document.createElement("span");
-
-  item.className = "falling";
-  item.textContent =
-    fallingItems[Math.floor(Math.random() * fallingItems.length)];
-
-  item.style.left = Math.random() * 100 + "vw";
-  item.style.fontSize = (10 + Math.random() * 16) + "px";
-  item.style.animationDuration = (5 + Math.random() * 7) + "s";
-
-  document.body.appendChild(item);
-
-  setTimeout(() => item.remove(), 12000);
-}
-
-setInterval(createFallingItem, 350);
 </script>
 
 </body>
 </html>
+
 
